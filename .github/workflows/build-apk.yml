@@ -77,9 +77,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Run unit and persistent-tab lifecycle tests
+      - name: Test download engine
         working-directory: ${{ steps.project.outputs.root }}
         run: bash tests/run.sh
+      - name: Verify persistent tab restoration policy
+        working-directory: ${{ steps.project.outputs.root }}
+        run: python3 tests/session-persistence-test.py
       - name: Verify and bundle official video engine
         working-directory: ${{ steps.project.outputs.root }}
         run: bash scripts/prepare-video-engine.sh
