@@ -1,4 +1,4 @@
-name: Build SR Turbo Browser APK
+name: Build SR Turbo Browser APK v5.5
 on:
   workflow_dispatch:
   push:
