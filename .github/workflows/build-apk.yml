@@ -77,7 +77,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Test download engine
+      - name: Run unit and persistent-tab lifecycle tests
         working-directory: ${{ steps.project.outputs.root }}
         run: bash tests/run.sh
       - name: Verify and bundle official video engine
